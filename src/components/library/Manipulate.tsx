@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import AsciiVideo from "@/components/AsciiVideo";
 import PopButton from "@/components/PopButton";
@@ -18,6 +19,11 @@ import {
 import { label } from "@/lib/format";
 import { add, dot, normalize, scale, type Vec } from "@/lib/vec";
 import Popup from "./Popup";
+
+const CompareTerrain = dynamic(() => import("./CompareTerrain"), {
+  ssr: false,
+  loading: () => <div className="shimmer h-56 border border-white/10" />,
+});
 import ToneBars from "./ToneBars";
 
 export type VectorChip = {
@@ -59,7 +65,11 @@ export default function Manipulate({ item, v, chips, setChips, hidden, onClose }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  // Real embedding of the rewrite, for the 3D comparison.
+  const [rewriteState, setRewriteState] = useState<{ vec: Vec; key: string } | null>(null);
   const running = useRef(false);
+  // Changing the chips supersedes an earlier rewrite in the 3D comparison.
+  const chipKey = chips.map((c) => `${c.label}${c.sign}${c.strength}`).join("|");
   const out = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -97,6 +107,7 @@ export default function Manipulate({ item, v, chips, setChips, hidden, onClose }
     setBusy(true);
     setError(null);
     setResult(null);
+    setRewriteState(null);
     try {
       const near = (await matchItems(v, 3)).filter((h) => h.id !== item.id).slice(0, 2);
       const full = await Promise.all(near.map((h) => getItem(h.id)));
@@ -122,6 +133,7 @@ export default function Manipulate({ item, v, chips, setChips, hidden, onClose }
           embed(`${item.subject ?? ""}\n\n${res.text}`.slice(0, 2000)),
           directions ?? getDirections(),
         ]);
+        setRewriteState({ vec: emb, key: chipKey });
         const tones = dirs
           .map((d) => ({ name: d.name, before: dot(item.embedding, d.vec), after: dot(emb, d.vec) }))
           .sort((a, b) => Math.abs(b.after - b.before) - Math.abs(a.after - a.before));
@@ -136,6 +148,9 @@ export default function Manipulate({ item, v, chips, setChips, hidden, onClose }
     setBusy(false);
   }
 
+  // A rewrite only counts while the chips it was made with are unchanged.
+  const rewriteVec = rewriteState && rewriteState.key === chipKey ? rewriteState.vec : null;
+
   return (
     <Popup
       name="manipulate"
@@ -147,6 +162,11 @@ export default function Manipulate({ item, v, chips, setChips, hidden, onClose }
       title={<h2 className="text-xs font-bold">Manipulate the email to fit different vector criteria</h2>}
     >
       <Scrollable className="flex-auto" innerClassName="flex flex-col gap-4 overscroll-contain p-4 [&>*]:shrink-0">
+        <CompareTerrain
+          original={item.embedding}
+          current={rewriteVec ?? v}
+          currentLabel={rewriteVec ? "rewritten" : "manipulated"}
+        />
         <section>
           <h3 className="mb-2 text-xs text-white/50">tone · percentile in the database</h3>
           {scores ? (
