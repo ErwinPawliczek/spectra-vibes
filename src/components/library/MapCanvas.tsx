@@ -192,7 +192,7 @@ export default function MapCanvas({
             const endX = side === "l" ? PAD + colW + GAP : width - PAD - colW - GAP;
             // Rows at cluster y, pushed apart to at least one line height.
             const wrapped = texts.some((t) => t.length > 1);
-            const step = Math.max(lh, small ? lh + 2 : lh + 6) + (wrapped ? lh : 0);
+            const step = Math.max(lh, small ? lh + 7 : lh + 6) + (wrapped ? lh : 0);
             const ys = list.map((c) => sy(c.cy));
             for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + step);
             const over = ys[ys.length - 1] - (height - 10);

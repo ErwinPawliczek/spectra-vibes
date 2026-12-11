@@ -9,9 +9,9 @@ const X0 = Date.UTC(2000, 0, 1);
 const X1 = Date.UTC(2002, 1, 28);
 const SPLIT = "2001-10-16";
 const EVENTS = [
-  { date: "2001-08-14", text: "Skilling resigns" },
-  { date: "2001-10-16", text: "Q3 loss" },
-  { date: "2001-12-02", text: "Bankruptcy" },
+  { date: "2001-08-14", text: "Aug 14 '01 · Skilling resigns" },
+  { date: "2001-10-16", text: "Oct 16 '01 · Q3 loss" },
+  { date: "2001-12-02", text: "Dec 2 '01 · Bankruptcy" },
 ];
 
 const MIN_N = 3;

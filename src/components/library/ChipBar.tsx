@@ -19,9 +19,9 @@ const KINDS = [
 
 export default function ChipBar({ chips, onAdd, onRemove }: Props) {
   return (
-    <div className="relative z-10 flex shrink-0 flex-wrap items-center gap-x-4 border-b border-white/10 bg-[#050505]/90 px-2 py-1">
+    <div className="relative z-10 grid shrink-0 grid-cols-2 items-start gap-x-2 border-b border-white/10 bg-[#050505]/90 px-2 py-1 md:flex md:flex-wrap md:gap-x-4">
       {KINDS.map(({ type, label, placeholder }) => (
-        <div key={type} className="flex max-w-full min-w-0 items-center gap-1">
+        <div key={type} className="flex max-w-full min-w-0 flex-wrap items-center gap-1 md:flex-nowrap">
           <MorphBox
             label={label}
             placeholder={placeholder}
@@ -29,21 +29,21 @@ export default function ChipBar({ chips, onAdd, onRemove }: Props) {
           />
           <ul
             aria-label={`${label} terms`}
-            className="flex min-w-0 gap-3 overflow-x-auto p-1.5 empty:hidden"
+            className="flex min-w-0 basis-full flex-wrap gap-2 p-1.5 empty:hidden md:basis-auto md:flex-nowrap md:gap-3 md:overflow-x-auto"
           >
             {chips[type].map((term) => (
               <li
                 key={term}
-                className={`anim-fade flex shrink-0 items-center border border-white pl-3 text-sm whitespace-nowrap ${
+                className={`anim-fade flex max-w-full shrink-0 items-center border border-white pl-3 text-sm whitespace-nowrap ${
                   type === "kw" ? "bg-white text-black" : "bg-[#050505] text-white"
                 }`}
               >
                 <span className="mr-1 opacity-60">{type}:</span>
-                <span className="mr-2 max-w-48 truncate">{term}</span>
+                <span className="mr-2 min-w-0 max-w-48 truncate">{term}</span>
                 <PopButton
                   onClick={() => onRemove(type, term)}
                   aria-label={`Remove ${label.split(" ")[0].toLowerCase()} ${term}`}
-                  className="!border-0 !px-0 text-white"
+                  className={`shrink-0 !border-0 !px-0 ${type === "kw" ? "!text-black" : "!text-white"}`}
                 >
                   ×
                 </PopButton>
@@ -72,7 +72,7 @@ function MorphBox({
   return (
     <div
       className={`shrink-0 p-1.5 transition-[width] duration-200 ease-out motion-reduce:transition-none ${
-        open ? "w-60 md:w-72" : "w-44"
+        open ? "w-full md:w-72" : "w-full md:w-44"
       }`}
     >
       {open ? (
