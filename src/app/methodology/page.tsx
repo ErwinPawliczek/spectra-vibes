@@ -1,5 +1,6 @@
 import AsciiVideo from "@/components/AsciiVideo";
 import Steps from "@/components/methodology/Steps";
+import UnderHood from "@/components/methodology/UnderHood";
 import { BuiltWith } from "@/components/methodology/Workflow";
 
 const supabase: [string, string][] = [
@@ -31,6 +32,7 @@ export default function Methodology() {
         </ul>
       </section>
       <Steps />
+      <UnderHood />
       <BuiltWith />
     </main>
   );
