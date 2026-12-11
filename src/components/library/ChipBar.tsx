@@ -21,7 +21,7 @@ export default function ChipBar({ chips, onAdd, onRemove }: Props) {
   return (
     <div className="relative z-10 grid shrink-0 grid-cols-2 items-start gap-x-2 border-b border-white/10 bg-[#050505]/90 px-2 py-1 md:flex md:flex-wrap md:gap-x-4">
       {KINDS.map(({ type, label, placeholder }) => (
-        <div key={type} className="flex max-w-full min-w-0 flex-wrap items-center gap-1 md:flex-nowrap">
+        <div key={type} className="contents md:flex md:max-w-full md:min-w-0 md:items-center md:gap-1">
           <MorphBox
             label={label}
             placeholder={placeholder}
@@ -29,7 +29,7 @@ export default function ChipBar({ chips, onAdd, onRemove }: Props) {
           />
           <ul
             aria-label={`${label} terms`}
-            className="flex min-w-0 basis-full flex-wrap gap-2 p-1.5 empty:hidden md:basis-auto md:flex-nowrap md:gap-3 md:overflow-x-auto"
+            className="order-2 col-span-2 flex min-w-0 flex-wrap gap-2 p-1.5 empty:hidden md:flex-nowrap md:gap-3 md:overflow-x-auto"
           >
             {chips[type].map((term) => (
               <li
@@ -43,7 +43,7 @@ export default function ChipBar({ chips, onAdd, onRemove }: Props) {
                 <PopButton
                   onClick={() => onRemove(type, term)}
                   aria-label={`Remove ${label.split(" ")[0].toLowerCase()} ${term}`}
-                  className={`shrink-0 !border-0 !px-0 ${type === "kw" ? "!text-black" : "!text-white"}`}
+                  className={`shrink-0 !border-0 !bg-transparent !px-0 hover:!shadow-none ${type === "kw" ? "!text-black" : "!text-white"}`}
                 >
                   ×
                 </PopButton>
@@ -71,7 +71,7 @@ function MorphBox({
 
   return (
     <div
-      className={`shrink-0 p-1.5 transition-[width] duration-200 ease-out motion-reduce:transition-none ${
+      className={`order-1 shrink-0 p-1.5 transition-[width] duration-200 ease-out motion-reduce:transition-none ${
         open ? "w-full md:w-72" : "w-full md:w-44"
       }`}
     >
