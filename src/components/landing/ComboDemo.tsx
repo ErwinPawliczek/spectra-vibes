@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import PopButton from "@/components/PopButton";
 import data from "./demo.json";
+import combo from "./combo3d.json";
+
+// Same 3D comparison as the Manipulate popup: white wireframe original, red where it changed most.
+const CompareTerrain = dynamic(() => import("@/components/library/CompareTerrain"), {
+  ssr: false,
+  loading: () => <div className="h-40 border border-[#ddd] bg-black" />,
+});
 import {
   FakeCursor,
   PRESSED,
@@ -17,8 +25,13 @@ import {
 } from "./shared";
 
 type Score = { name: string; score: number; custom?: boolean };
-type Term = "pirate" | "caveman";
+type Term = "pirate" | "minus";
 
+const minus = combo.minus;
+const rewrites: Record<Term, { text: string; scores: Score[] }> = {
+  pirate: data.rewrites.pirate,
+  minus: { text: minus.text, scores: minus.scores },
+};
 const original: Score[] = data.original;
 const top = original
   .filter((s) => !s.custom)
@@ -26,12 +39,12 @@ const top = original
   .slice(0, 5)
   .map((s) => s.name);
 const SCALE = Math.max(
-  ...[original, data.rewrites.pirate.scores, data.rewrites.caveman.scores].flatMap((list) =>
+  ...[original, rewrites.pirate.scores, rewrites.minus.scores].flatMap((list) =>
     list.map((s) => Math.abs(s.score)),
   ),
 );
 
-function Bars({ term, scores }: { term: Term; scores: Score[] }) {
+function Bars({ term, scores }: { term: string; scores: Score[] }) {
   return (
     <ul className="mt-1 text-xs">
       {top.map((name) => {
@@ -66,7 +79,10 @@ function Bars({ term, scores }: { term: Term; scores: Score[] }) {
 
 
 type Phrase = { phrase: string; before: number; after: number; shift: number };
-const phrases = (data as unknown as { phrase: Record<Term, Phrase> }).phrase;
+const phrases: Record<Term, Phrase> = {
+  pirate: (data as unknown as { phrase: Record<string, Phrase> }).phrase.pirate,
+  minus: { phrase: minus.phrase, before: minus.before, after: minus.after, shift: minus.shift },
+};
 
 /** Cosine similarity to the embedded phrase, auto-scaled across before/after so the change is visible. */
 function PhraseBar({ term, shown }: { term: Term; shown: "before" | "after" }) {
@@ -99,7 +115,9 @@ function PhraseBar({ term, shown }: { term: Term; shown: "before" | "after" }) {
   );
 }
 
-const label = (term: Term) => term[0].toUpperCase() + term.slice(1);
+const label = (term: Term) => (term === "minus" ? "legal" : "Pirate");
+const sign = (term: Term) => (term === "minus" ? "−" : "+");
+const v3 = combo.vectors3d;
 
 const START = {
   term: "pirate" as Term,
@@ -137,8 +155,8 @@ export default function ComboDemo() {
     const set = (patch: Partial<typeof START>) => setS((prev) => ({ ...prev, ...patch }));
     (async () => {
       for (let i = 0; ; i++) {
-        const term: Term = i % 2 ? "caveman" : "pirate";
-        const { text } = data.rewrites[term];
+        const term: Term = i % 2 ? "minus" : "pirate";
+        const { text } = rewrites[term];
         setS({ ...START, term });
         toTop(box.current);
         await wait(500);
@@ -171,7 +189,7 @@ export default function ComboDemo() {
   }, [reduced, run]);
 
   const { item } = data;
-  const rewrite = data.rewrites[s.term];
+  const rewrite = rewrites[s.term];
 
   return (
     <div
@@ -185,17 +203,17 @@ export default function ComboDemo() {
             className="btn-light text-sm"
             style={s.pressed ? PRESSED : undefined}
           >
-            + Vector
+            {sign(s.term)} Vector
           </PopButton>
         </span>
         {s.chip && (
           <>
             <span className="border border-black bg-black px-2 py-1 text-xs text-white">
-              + {label(s.term)}
+              {s.term === "minus" ? "− Vector: legal" : `+ ${label(s.term)}`}
             </span>
             <span className="min-h-8 w-32 border border-[#999] px-2 py-1 text-sm">
-              {label(s.term).slice(0, s.typed)}
-              {s.typed < s.term.length && "▏"}
+              {label(s.term).toLowerCase().slice(0, s.typed)}
+              {s.typed < label(s.term).length && "▏"}
             </span>
           </>
         )}
@@ -211,7 +229,7 @@ export default function ComboDemo() {
             <p className="mt-2 text-sm leading-relaxed whitespace-pre-line">{item.body}</p>
           </div>
           <h4 className="mt-3 text-xs font-bold uppercase">Vector</h4>
-          <Bars term={s.term} scores={original} />
+          <Bars term={label(s.term).toLowerCase()} scores={original} />
           <PhraseBar term={s.term} shown="before" />
         </div>
 
@@ -233,7 +251,7 @@ export default function ComboDemo() {
           <div className={s.chars ? "" : "invisible"}>
             <p className="mt-2 text-xs text-[#666]">Synthetic rewrite by Claude Haiku</p>
             <h4 className="mt-2 text-xs font-bold uppercase">Vector</h4>
-            <Bars key={s.term} term={s.term} scores={s.scored ? rewrite.scores : original} />
+            <Bars key={s.term} term={label(s.term).toLowerCase()} scores={s.scored ? rewrite.scores : original} />
             <PhraseBar term={s.term} shown={s.scored ? "after" : "before"} />
             {s.scored && (
               <p className="mt-2 text-xs">
@@ -242,6 +260,25 @@ export default function ComboDemo() {
               </p>
             )}
           </div>
+        </div>
+      </div>
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 [&_figcaption]:text-[#555] [&_figcaption_span>span]:border-[#555]">
+        <div className="min-w-0">
+          <p className="mb-1 text-[11px] text-[#666]">Original vector</p>
+          <CompareTerrain original={v3.original} current={v3.original} className="h-40 sm:h-48" currentLabel="original" />
+        </div>
+        <div className="min-w-0">
+          <p className="mb-1 text-[11px] text-[#666]">
+            {s.scored
+              ? `${sign(s.term)} ${label(s.term).toLowerCase()} rewrite overlaid · red = changed most${s.term === "minus" ? " (removed)" : ""}`
+              : "Rewrite overlaid · appears after the rewrite"}
+          </p>
+          <CompareTerrain
+            original={v3.original}
+            current={s.scored ? (s.term === "minus" ? v3.minus : v3.pirate) : v3.original}
+            className="h-40 sm:h-48"
+            currentLabel="rewritten"
+          />
         </div>
       </div>
       <FakeCursor at={s.cursor} />
