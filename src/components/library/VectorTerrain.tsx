@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { emailViewAngle } from "./viewAngle";
 
 const COLS = 24;
 const ROWS = 16;
@@ -148,6 +149,8 @@ export default function VectorTerrain({
       controls.autoRotate = !still.matches;
       controls.update(Math.min(0.1, Math.max(0, now - last) / 1000));
       last = now;
+      emailViewAngle.azimuth = controls.getAzimuthalAngle();
+      emailViewAngle.polar = controls.getPolarAngle();
       renderer.render(scene, camera);
     });
 

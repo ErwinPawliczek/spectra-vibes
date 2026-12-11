@@ -166,6 +166,7 @@ export default function Manipulate({ item, v, chips, setChips, hidden, onClose }
           original={item.embedding}
           current={rewriteVec ?? v}
           currentLabel={rewriteVec ? "rewritten" : "manipulated"}
+          active={!hidden}
         />
         <section>
           <h3 className="mb-2 text-xs text-white/50">tone · percentile in the database</h3>
@@ -286,7 +287,11 @@ export default function Manipulate({ item, v, chips, setChips, hidden, onClose }
               <AsciiVideo name="rewrite" className="absolute inset-0 size-full motion-reduce:hidden" />
             </div>
           )}
-          {error && <p role="alert" className="text-xs text-white/70">Rewrite failed: {error}</p>}
+          {error && (
+            <p role="alert" className="text-xs text-white/70">
+              {/declined/i.test(error) ? "Rewrite declined, try another chip" : `Rewrite failed: ${error}`}
+            </p>
+          )}
           {result && (
             <>
               <div data-testid="rewrite-result" className="anim-fade border border-white/40 p-3">

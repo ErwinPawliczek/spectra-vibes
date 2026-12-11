@@ -28,8 +28,11 @@ const smooth = trend.map((_, i) => {
   const near = trend.slice(Math.max(0, i - 2), i + 3);
   return near.reduce((sum, w) => sum + w.avg, 0) / near.length;
 });
-const lo = Math.min(...trend.map((w) => w.avg), ...smooth);
-const hi = Math.max(...trend.map((w) => w.avg), ...smooth);
+// Scale to the 98th percentile of solid weeks so a thin-week spike doesn't squash the peak.
+const solidVals = trend.filter((w) => w.n >= 10).map((w) => w.avg);
+const pool = [...(solidVals.length ? solidVals : trend.map((w) => w.avg)), ...smooth].sort((a, b) => a - b);
+const lo = pool[0];
+const hi = pool[Math.min(pool.length - 1, Math.floor(pool.length * 0.98))];
 const yMin = Math.max(0, lo - (hi - lo) * 0.04);
 const yMax = hi + (hi - lo) * 0.04;
 const t0 = time(trend[0].week);
@@ -52,13 +55,18 @@ function Chart({ drawn, events, dot }: { drawn: boolean; events: number; dot: bo
 
   const H = 220;
   const x = (iso: string) => 40 + ((time(iso) - t0) / (t1 - t0)) * (width - 48);
-  const y = (v: number) => 60 + (1 - (v - yMin) / (yMax - yMin)) * (H - 82);
+  const y = (v: number) => 60 + (1 - (Math.min(v, yMax) - yMin) / (yMax - yMin)) * (H - 82);
   const path = (values: number[]) =>
     values.map((v, i) => `${i ? "L" : "M"}${x(trend[i].week)} ${y(v)}`).join("");
 
   return (
     <div ref={ref} className="w-full">
       <svg width={width} height={H} role="img" aria-label="Share of each week's emails matching this vector over time">
+        <defs>
+          <clipPath id="landing-trend-clip">
+            <rect x={36} y={20} width={Math.max(0, width - 36)} height={H - 40} />
+          </clipPath>
+        </defs>
         {[yMin, yMax].map((v) => (
           <text key={v} x={0} y={y(v) + 4} fontSize="10" fill="#666">
             {`${(v * 100).toFixed(0)}%`}
@@ -70,8 +78,9 @@ function Chart({ drawn, events, dot }: { drawn: boolean; events: number; dot: bo
             {d.slice(0, 4)}
           </text>
         ))}
-        <path d={path(trend.map((w) => w.avg))} fill="none" stroke="#ccc" />
+        <path clipPath="url(#landing-trend-clip)" d={path(trend.map((w) => w.avg))} fill="none" stroke="#ccc" />
         <path
+          clipPath="url(#landing-trend-clip)"
           d={path(smooth)}
           fill="none"
           stroke="#000"

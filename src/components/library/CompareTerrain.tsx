@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { emailViewAngle } from "./viewAngle";
 
 const COLS = 24;
 const ROWS = 16;
@@ -20,14 +21,18 @@ export default function CompareTerrain({
   current,
   className = "h-56",
   currentLabel = "manipulated",
+  active = true,
 }: {
   original: number[];
   current: number[];
   className?: string;
   currentLabel?: string;
+  /** False while the popup is closed; turning true re-syncs the angle to the email view. */
+  active?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const update = useRef<((o: number[], c: number[]) => void) | null>(null);
+  const sync = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const box = host.current;
@@ -146,6 +151,17 @@ export default function CompareTerrain({
     
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    // Start (and re-sync on open) at the email view's current angle.
+    sync.current = () => {
+      if (emailViewAngle.azimuth === null || emailViewAngle.polar === null) return;
+      const sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+      sph.theta = emailViewAngle.azimuth;
+      sph.phi = emailViewAngle.polar;
+      camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
+      camera.lookAt(controls.target);
+      controls.update();
+    };
+    sync.current();
     controls.enableDamping = true;
     controls.enablePan = false;
     controls.enableZoom = false;
@@ -179,6 +195,7 @@ export default function CompareTerrain({
 
     return () => {
       update.current = null;
+      sync.current = null;
       renderer.setAnimationLoop(null);
       observer.disconnect();
       controls.dispose();
@@ -196,6 +213,9 @@ export default function CompareTerrain({
   }, []);
 
   useEffect(() => update.current?.(original, current), [original, current]);
+  useEffect(() => {
+    if (active) sync.current?.();
+  }, [active]);
 
   return (
     <figure className="flex flex-col gap-2">
