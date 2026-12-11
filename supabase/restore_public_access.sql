@@ -33,5 +33,5 @@ grant execute on function public.rls_auto_enable() to public, anon, authenticate
 --   2. Re-add the rewrite function's secret (value from Erwin, never commit it):
 --        supabase secrets set ANTHROPIC_API_KEY=... --project-ref jbaqyhuzqmqsqqrztmee
 --   3. Recreate the pg_cron warm-up job:
---        select cron.schedule('warm-embed', '*/5 * * * *', $$select net.http_get(url := 'https://jbaqyhuzqmqsqqrztmee.supabase.co/functions/v1/embed', headers := '{"apikey":sb_publishable_nYCKGVI5wfcFEV1c7CHLGQ_XG6-rMN_}'::jsonb)$$);
+--        select cron.schedule('warm-embed', '*/5 * * * *', $$select net.http_get(url := 'https://jbaqyhuzqmqsqqrztmee.supabase.co/functions/v1/embed', headers := '{"apikey":"sb_publishable_nYCKGVI5wfcFEV1c7CHLGQ_XG6-rMN_"}'::jsonb)$$);
 --   4. Unpause the Vercel projects spectra and spectra-clean-1796951934.
