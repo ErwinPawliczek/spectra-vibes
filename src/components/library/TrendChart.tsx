@@ -16,7 +16,7 @@ const EVENTS = [
 
 const MIN_N = 3;
 const H = 230;
-const LEFT = 42;
+const LEFT = 46;
 const RIGHT = 8;
 const TOP = 8;
 const BOTTOM = 210; // baseline
@@ -105,15 +105,15 @@ export default function TrendChart({ rows, sentAt }: { rows: TrendWeek[]; sentAt
     <figure ref={box} className="min-w-0">
       <p aria-live="polite" className="mb-1 min-h-8 text-xs text-black/70">
         {at
-          ? `week of ${formatDate(at.week)} · avg ${at.avg_score.toFixed(4)} · n ${at.n}`
-          : "weekly average similarity to this email · hover or tap for detail"}
+          ? `week of ${formatDate(at.week)} · ${(at.avg_score * 100).toFixed(1)}% of ${at.n} emails match`
+          : "share of week's emails matching (top 5% most similar) · hover or tap for detail"}
       </p>
       {width > 0 && (
         <svg
           width={width}
           height={H}
           role="img"
-          aria-label="Weekly average similarity to this email, 2000 to 2002"
+          aria-label="Share of each week's emails matching this email's vector, 2000 to 2002"
           onPointerMove={point}
           onPointerDown={point}
           onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}
@@ -124,7 +124,7 @@ export default function TrendChart({ rows, sentAt }: { rows: TrendWeek[]; sentAt
             <g key={i}>
               <line x1={LEFT} x2={width - RIGHT} y1={y(v)} y2={y(v)} stroke="#000" strokeOpacity={0.1} />
               <text x={LEFT - 6} y={y(v) + 3} textAnchor="end" fillOpacity={0.6}>
-                {v.toFixed(3)}
+                {(v * 100).toFixed(0)}%
               </text>
             </g>
           ))}

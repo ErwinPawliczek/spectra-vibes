@@ -295,641 +295,641 @@
  "trend": [
   {
    "week": "2000-01-03",
-   "avg": 0.789950633049011,
+   "avg": 0,
    "n": 5
   },
   {
    "week": "2000-01-10",
-   "avg": 0.789411043127378,
+   "avg": 0,
    "n": 12
   },
   {
    "week": "2000-01-17",
-   "avg": 0.799234913455115,
+   "avg": 0,
    "n": 18
   },
   {
    "week": "2000-01-24",
-   "avg": 0.800839330468859,
+   "avg": 0,
    "n": 7
   },
   {
    "week": "2000-01-31",
-   "avg": 0.792211681604385,
+   "avg": 0,
    "n": 8
   },
   {
    "week": "2000-02-07",
-   "avg": 0.818257590134939,
+   "avg": 0,
    "n": 6
   },
   {
    "week": "2000-02-14",
-   "avg": 0.800684276968241,
+   "avg": 0,
    "n": 16
   },
   {
    "week": "2000-02-21",
-   "avg": 0.802533911334144,
+   "avg": 0,
    "n": 9
   },
   {
    "week": "2000-02-28",
-   "avg": 0.806896642996715,
+   "avg": 0.0769230769230769,
    "n": 26
   },
   {
    "week": "2000-03-06",
-   "avg": 0.797016938527425,
+   "avg": 0,
    "n": 9
   },
   {
    "week": "2000-03-13",
-   "avg": 0.797063182700764,
+   "avg": 0,
    "n": 11
   },
   {
    "week": "2000-03-20",
-   "avg": 0.795263385772705,
+   "avg": 0,
    "n": 5
   },
   {
    "week": "2000-03-27",
-   "avg": 0.788509349028269,
+   "avg": 0,
    "n": 3
   },
   {
    "week": "2000-04-03",
-   "avg": 0.809087239205837,
+   "avg": 0.125,
    "n": 8
   },
   {
    "week": "2000-04-10",
-   "avg": 0.80906742811203,
+   "avg": 0.0909090909090909,
    "n": 11
   },
   {
    "week": "2000-04-17",
-   "avg": 0.800951544195414,
+   "avg": 0,
    "n": 16
   },
   {
    "week": "2000-04-24",
-   "avg": 0.797379159927368,
+   "avg": 0,
    "n": 10
   },
   {
    "week": "2000-05-01",
-   "avg": 0.808769603570302,
+   "avg": 0,
    "n": 3
   },
   {
    "week": "2000-05-08",
-   "avg": 0.797442730516195,
+   "avg": 0.0625,
    "n": 16
   },
   {
    "week": "2000-05-15",
-   "avg": 0.807655215263367,
+   "avg": 0,
    "n": 16
   },
   {
    "week": "2000-05-22",
-   "avg": 0.812803268432617,
+   "avg": 0,
    "n": 6
   },
   {
    "week": "2000-05-29",
-   "avg": 0.800549447536469,
+   "avg": 0,
    "n": 7
   },
   {
    "week": "2000-06-05",
-   "avg": 0.806939125061035,
+   "avg": 0,
    "n": 8
   },
   {
    "week": "2000-06-12",
-   "avg": 0.787544995546341,
+   "avg": 0,
    "n": 10
   },
   {
    "week": "2000-06-19",
-   "avg": 0.791214812885631,
+   "avg": 0,
    "n": 11
   },
   {
    "week": "2000-06-26",
-   "avg": 0.807679465183845,
+   "avg": 0.0769230769230769,
    "n": 13
   },
   {
    "week": "2000-07-03",
-   "avg": 0.782690495252609,
+   "avg": 0,
    "n": 10
   },
   {
    "week": "2000-07-10",
-   "avg": 0.786826260884603,
+   "avg": 0.133333333333333,
    "n": 15
   },
   {
    "week": "2000-07-17",
-   "avg": 0.797340594232082,
+   "avg": 0,
    "n": 8
   },
   {
    "week": "2000-07-24",
-   "avg": 0.78924082625996,
+   "avg": 0,
    "n": 11
   },
   {
    "week": "2000-07-31",
-   "avg": 0.789014021555583,
+   "avg": 0,
    "n": 6
   },
   {
    "week": "2000-08-07",
-   "avg": 0.801241884628932,
+   "avg": 0.333333333333333,
    "n": 6
   },
   {
    "week": "2000-08-14",
-   "avg": 0.790543576081594,
+   "avg": 0,
    "n": 6
   },
   {
    "week": "2000-08-21",
-   "avg": 0.796681876365955,
+   "avg": 0,
    "n": 13
   },
   {
    "week": "2000-08-28",
-   "avg": 0.795523345470428,
+   "avg": 0.0666666666666667,
    "n": 15
   },
   {
    "week": "2000-09-04",
-   "avg": 0.800625562667847,
+   "avg": 0,
    "n": 6
   },
   {
    "week": "2000-09-11",
-   "avg": 0.79020706191659,
+   "avg": 0.125,
    "n": 16
   },
   {
    "week": "2000-09-18",
-   "avg": 0.789697971194983,
+   "avg": 0.0625,
    "n": 16
   },
   {
    "week": "2000-09-25",
-   "avg": 0.807440476758139,
+   "avg": 0.285714285714286,
    "n": 7
   },
   {
    "week": "2000-10-02",
-   "avg": 0.792656746175554,
+   "avg": 0,
    "n": 9
   },
   {
    "week": "2000-10-09",
-   "avg": 0.780845165252686,
+   "avg": 0,
    "n": 10
   },
   {
    "week": "2000-10-16",
-   "avg": 0.800565188129743,
+   "avg": 0.0833333333333333,
    "n": 12
   },
   {
    "week": "2000-10-23",
-   "avg": 0.804947598413988,
+   "avg": 0,
    "n": 11
   },
   {
    "week": "2000-10-30",
-   "avg": 0.796149243911107,
+   "avg": 0,
    "n": 6
   },
   {
    "week": "2000-11-06",
-   "avg": 0.786838391247918,
+   "avg": 0.0588235294117647,
    "n": 17
   },
   {
    "week": "2000-11-13",
-   "avg": 0.807039612531662,
+   "avg": 0.1,
    "n": 10
   },
   {
    "week": "2000-11-20",
-   "avg": 0.799596743924277,
+   "avg": 0.142857142857143,
    "n": 7
   },
   {
    "week": "2000-11-27",
-   "avg": 0.795439475774765,
+   "avg": 0.2,
    "n": 10
   },
   {
    "week": "2000-12-04",
-   "avg": 0.790591938628091,
+   "avg": 0,
    "n": 18
   },
   {
    "week": "2000-12-11",
-   "avg": 0.792723014074213,
+   "avg": 0,
    "n": 17
   },
   {
    "week": "2000-12-18",
-   "avg": 0.791425863901774,
+   "avg": 0,
    "n": 6
   },
   {
    "week": "2000-12-25",
-   "avg": 0.770533889532089,
+   "avg": 0,
    "n": 2
   },
   {
    "week": "2001-01-01",
-   "avg": 0.799255794169856,
+   "avg": 0.137254901960784,
    "n": 51
   },
   {
    "week": "2001-01-08",
-   "avg": 0.800686789410455,
+   "avg": 0.119047619047619,
    "n": 42
   },
   {
    "week": "2001-01-15",
-   "avg": 0.797467347383499,
+   "avg": 0.06,
    "n": 50
   },
   {
    "week": "2001-01-22",
-   "avg": 0.804641398361751,
+   "avg": 0.0857142857142857,
    "n": 70
   },
   {
    "week": "2001-01-29",
-   "avg": 0.803597315269358,
+   "avg": 0.0588235294117647,
    "n": 68
   },
   {
    "week": "2001-02-05",
-   "avg": 0.7998563974676,
+   "avg": 0.0704225352112676,
    "n": 71
   },
   {
    "week": "2001-02-12",
-   "avg": 0.798750975374448,
+   "avg": 0.0847457627118644,
    "n": 59
   },
   {
    "week": "2001-02-19",
-   "avg": 0.794852733612061,
+   "avg": 0.0491803278688525,
    "n": 61
   },
   {
    "week": "2001-02-26",
-   "avg": 0.791260688335865,
+   "avg": 0.0909090909090909,
    "n": 77
   },
   {
    "week": "2001-03-05",
-   "avg": 0.788185051509312,
+   "avg": 0.0535714285714286,
    "n": 56
   },
   {
    "week": "2001-03-12",
-   "avg": 0.798851762019413,
+   "avg": 0.0704225352112676,
    "n": 71
   },
   {
    "week": "2001-03-19",
-   "avg": 0.80108641465505,
+   "avg": 0.0933333333333333,
    "n": 75
   },
   {
    "week": "2001-03-26",
-   "avg": 0.794291847738726,
+   "avg": 0,
    "n": 29
   },
   {
    "week": "2001-04-02",
-   "avg": 0.814107724304857,
+   "avg": 0.137931034482759,
    "n": 29
   },
   {
    "week": "2001-04-09",
-   "avg": 0.793876515825589,
+   "avg": 0.0333333333333333,
    "n": 60
   },
   {
    "week": "2001-04-16",
-   "avg": 0.792286381341409,
+   "avg": 0.0289855072463768,
    "n": 69
   },
   {
    "week": "2001-04-23",
-   "avg": 0.794634880667383,
+   "avg": 0.113636363636364,
    "n": 88
   },
   {
    "week": "2001-04-30",
-   "avg": 0.796814255795236,
+   "avg": 0.0677966101694915,
    "n": 59
   },
   {
    "week": "2001-05-07",
-   "avg": 0.797924646517126,
+   "avg": 0.0731707317073171,
    "n": 41
   },
   {
    "week": "2001-05-14",
-   "avg": 0.807303598466909,
+   "avg": 0.150943396226415,
    "n": 53
   },
   {
    "week": "2001-05-21",
-   "avg": 0.804476467271646,
+   "avg": 0.222222222222222,
    "n": 72
   },
   {
    "week": "2001-05-28",
-   "avg": 0.808770394325256,
+   "avg": 0.2,
    "n": 60
   },
   {
    "week": "2001-06-04",
-   "avg": 0.799629431578421,
+   "avg": 0.0645161290322581,
    "n": 62
   },
   {
    "week": "2001-06-11",
-   "avg": 0.796589690226096,
+   "avg": 0.0740740740740741,
    "n": 27
   },
   {
    "week": "2001-06-18",
-   "avg": 0.797623878344893,
+   "avg": 0.09375,
    "n": 32
   },
   {
    "week": "2001-06-25",
-   "avg": 0.766213443130255,
+   "avg": 0.015625,
    "n": 128
   },
   {
    "week": "2001-07-02",
-   "avg": 0.803605046678097,
+   "avg": 0.0638297872340425,
    "n": 47
   },
   {
    "week": "2001-07-09",
-   "avg": 0.798926016688347,
+   "avg": 0.15,
    "n": 60
   },
   {
    "week": "2001-07-16",
-   "avg": 0.798816244557219,
+   "avg": 0.0754716981132075,
    "n": 53
   },
   {
    "week": "2001-07-23",
-   "avg": 0.802709132432938,
+   "avg": 0.0357142857142857,
    "n": 56
   },
   {
    "week": "2001-07-30",
-   "avg": 0.795417161498751,
+   "avg": 0.0857142857142857,
    "n": 70
   },
   {
    "week": "2001-08-06",
-   "avg": 0.797565393447876,
+   "avg": 0.02,
    "n": 50
   },
   {
    "week": "2001-08-13",
-   "avg": 0.798171526294644,
+   "avg": 0.0169491525423729,
    "n": 59
   },
   {
    "week": "2001-08-20",
-   "avg": 0.794285506532903,
+   "avg": 0.0175438596491228,
    "n": 57
   },
   {
    "week": "2001-08-27",
-   "avg": 0.793080920064953,
+   "avg": 0.0422535211267606,
    "n": 71
   },
   {
    "week": "2001-09-03",
-   "avg": 0.798571092161265,
+   "avg": 0.0227272727272727,
    "n": 44
   },
   {
    "week": "2001-09-10",
-   "avg": 0.794754100196502,
+   "avg": 0.0294117647058824,
    "n": 68
   },
   {
    "week": "2001-09-17",
-   "avg": 0.797962012838145,
+   "avg": 0.0327868852459016,
    "n": 61
   },
   {
    "week": "2001-09-24",
-   "avg": 0.793864948408944,
+   "avg": 0.0238095238095238,
    "n": 84
   },
   {
    "week": "2001-10-01",
-   "avg": 0.798037336270014,
+   "avg": 0,
    "n": 30
   },
   {
    "week": "2001-10-08",
-   "avg": 0.798145872931327,
+   "avg": 0.032258064516129,
    "n": 31
   },
   {
    "week": "2001-10-15",
-   "avg": 0.783647695183754,
+   "avg": 0.0125,
    "n": 80
   },
   {
    "week": "2001-10-22",
-   "avg": 0.797735717641302,
+   "avg": 0.0120481927710843,
    "n": 83
   },
   {
    "week": "2001-10-29",
-   "avg": 0.7912778415178,
+   "avg": 0,
    "n": 57
   },
   {
    "week": "2001-11-05",
-   "avg": 0.800140997459149,
+   "avg": 0,
    "n": 58
   },
   {
    "week": "2001-11-12",
-   "avg": 0.795167571968503,
+   "avg": 0,
    "n": 54
   },
   {
    "week": "2001-11-19",
-   "avg": 0.790022331656832,
+   "avg": 0.0151515151515152,
    "n": 66
   },
   {
    "week": "2001-11-26",
-   "avg": 0.793375104207259,
+   "avg": 0,
    "n": 65
   },
   {
    "week": "2001-12-03",
-   "avg": 0.79950560355673,
+   "avg": 0,
    "n": 49
   },
   {
    "week": "2001-12-10",
-   "avg": 0.78332330370849,
+   "avg": 0,
    "n": 53
   },
   {
    "week": "2001-12-17",
-   "avg": 0.777376554693495,
+   "avg": 0.0142857142857143,
    "n": 70
   },
   {
    "week": "2001-12-24",
-   "avg": 0.777618079969328,
+   "avg": 0,
    "n": 73
   },
   {
    "week": "2001-12-31",
-   "avg": 0.78083188218229,
+   "avg": 0,
    "n": 34
   },
   {
    "week": "2002-01-07",
-   "avg": 0.792010086278121,
+   "avg": 0,
    "n": 24
   },
   {
    "week": "2002-01-14",
-   "avg": 0.784248564243317,
+   "avg": 0,
    "n": 25
   },
   {
    "week": "2002-01-21",
-   "avg": 0.767969659964244,
+   "avg": 0,
    "n": 15
   },
   {
    "week": "2002-01-28",
-   "avg": 0.81284981896711,
+   "avg": 0.0116279069767442,
    "n": 86
   },
   {
    "week": "2002-02-04",
-   "avg": 0.789192577442491,
+   "avg": 0,
    "n": 83
   },
   {
    "week": "2002-02-11",
-   "avg": 0.788387137300828,
+   "avg": 0,
    "n": 17
   },
   {
    "week": "2002-02-18",
-   "avg": 0.78693488240242,
+   "avg": 0,
    "n": 12
   },
   {
    "week": "2002-02-25",
-   "avg": 0.79442279736201,
+   "avg": 0.0666666666666667,
    "n": 15
   }
  ],
  "echoes": [
   {
-   "sender": "gfoster@antigenics.com",
-   "subject": "California Energy Crisis -- What You Should Know About PUC Pr \tesident Loretta Lynch",
-   "sent_at": "2001-01-30T17:50:00+00:00",
-   "similarity": 0.893933475017548
+   "sender": "gavin.dillingham@enron.com",
+   "subject": "California Power Problem Articles",
+   "sent_at": "2000-08-10T11:59:00+00:00",
+   "similarity": 0.901281774044037
   },
   {
-   "sender": "susan.scott@enron.com",
-   "subject": "Feb. 14",
-   "sent_at": "2001-01-26T09:14:00+00:00",
-   "similarity": 0.892155051231384
+   "sender": "gus.perez@enron.com",
+   "subject": "Energy Issues",
+   "sent_at": "2001-05-18T11:07:00+00:00",
+   "similarity": 0.896540701389313
   },
   {
-   "sender": "jklauber@llgm.com",
-   "subject": "Enron",
-   "sent_at": "2001-09-21T21:24:39+00:00",
-   "similarity": 0.88497668504715
+   "sender": "miyung.buster@enron.com",
+   "subject": "Energy Issues",
+   "sent_at": "2001-07-13T10:09:00+00:00",
+   "similarity": 0.896108567714691
   },
   {
-   "sender": "jeff.dasovich@enron.com",
-   "subject": "Davis spokesman under fire for stock",
-   "sent_at": "2001-07-31T08:38:00+00:00",
-   "similarity": 0.882551312446594
+   "sender": "angela.wilson@enron.com",
+   "subject": "Energy Issues",
+   "sent_at": "2001-07-11T11:54:00+00:00",
+   "similarity": 0.889947891235352
   },
   {
-   "sender": "susan.mara@enron.com",
-   "subject": "Davis' Announcement may be about New Public Power Agency",
-   "sent_at": "2001-04-04T09:37:00+00:00",
-   "similarity": 0.881785035133362
+   "sender": "lora.sullivan@enron.com",
+   "subject": "California in the Dark - CERA Alert",
+   "sent_at": "2001-03-20T11:15:00+00:00",
+   "similarity": 0.881899833679199
   }
  ],
  "companions": [
   {
    "sender": "jeff.dasovich@enron.com",
-   "n": 21,
-   "avg_similarity": 0.866213412511916,
-   "top_subject": "DONE - California Lawmakers Eye Billing Businesses for Edison  Rescue"
+   "n": 33,
+   "avg_similarity": 0.856393548575315,
+   "top_subject": "California Energy issues -- windfall profits tax - CalTax"
+  },
+  {
+   "sender": "jmunoz@mcnallytemple.com",
+   "n": 8,
+   "avg_similarity": 0.855580352246761,
+   "top_subject": "IEP News 7/16"
+  },
+  {
+   "sender": "lgoldseth@svmg.org",
+   "n": 7,
+   "avg_similarity": 0.851742821080344,
+   "top_subject": "And The Energy Survey Says"
+  },
+  {
+   "sender": "richard.costigan@asm.ca.gov",
+   "n": 6,
+   "avg_similarity": 0.857850939035416,
+   "top_subject": "Energy Briefing paper for Thursday, May 31st"
   },
   {
    "sender": "james.steffes@enron.com",
    "n": 5,
-   "avg_similarity": 0.855728089809418,
-   "top_subject": "CONFIDENTIAL - Residential in CA"
-  },
-  {
-   "sender": "susan.mara@enron.com",
-   "n": 4,
-   "avg_similarity": 0.859497800469398,
-   "top_subject": "Davis' Announcement may be about New Public Power Agency"
-  },
-  {
-   "sender": "mark.taylor@enron.com",
-   "n": 4,
-   "avg_similarity": 0.857854127883911,
-   "top_subject": "Enron On-Line"
-  },
-  {
-   "sender": "bill.williams@enron.com",
-   "n": 3,
-   "avg_similarity": 0.855721990267436,
-   "top_subject": "Enron Longview - cooling water"
+   "avg_similarity": 0.850149893760681,
+   "top_subject": ""
   }
  ],
- "note": "This statistics record covers 113 weeks of messages on the California energy-rescue subject, sent mostly by Jeff Dasovich, with an average score near 0.80 before mid-2001 and slightly lower afterward. The weekly average peaked in February 2000 and reached its lowest point in late June 2001, though these figures alone don't explain what drove those changes.",
+ "note": "The email's topic, the California power struggle, was most discussed in mid-May 2001, when about 14.3% of that week's emails were in the top 5% most similar to it, and was nearly absent in January 2000. Average similarity was 4.1% in 2000, rose to 8.6% from March to July 2001, and fell to 1.1% from September to December 2001, with Jeff Dasovich the most frequent sender of similar emails.",
  "analysisItem": {
-  "id": 1838,
-  "sender": "karen.denne@enron.com",
-  "subject": "California Lawmakers Eye Billing Businesses for Edison Rescue",
-  "sent_at": "2001-05-31T20:01:00+00:00",
-  "body": "I didn't talk to Jason on this one. I'll check w/ Mark, but I doubt he would know what we gave to Hertzberg and the chamber. It's odd that Jason said Enron \"executive\" since if he talks to me or Mark, he uses \"spokesman\" or uses our names... I think Davis's new hit men are really trying to paint us as the evil empire..."
+  "id": 1969,
+  "sender": "miyung.buster@enron.com",
+  "subject": "California Power Struggle",
+  "sent_at": "2001-06-22T16:04:00+00:00",
+  "body": "Here's a link to an interesting article found in the June issue of New York Magazine. It discusses the likelihood of the California energy issues occurring in New York. http://www.newyorkmag.com/page.cfm?page_id=4816&position=1 **If you have problems with this link, please feel free to contact me."
  },
  "phrase": {
   "pirate": {

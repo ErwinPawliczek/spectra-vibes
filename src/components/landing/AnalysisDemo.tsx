@@ -30,7 +30,7 @@ const smooth = trend.map((_, i) => {
 });
 const lo = Math.min(...trend.map((w) => w.avg), ...smooth);
 const hi = Math.max(...trend.map((w) => w.avg), ...smooth);
-const yMin = lo - (hi - lo) * 0.04;
+const yMin = Math.max(0, lo - (hi - lo) * 0.04);
 const yMax = hi + (hi - lo) * 0.04;
 const t0 = time(trend[0].week);
 const t1 = time(trend[trend.length - 1].week);
@@ -58,10 +58,10 @@ function Chart({ drawn, events, dot }: { drawn: boolean; events: number; dot: bo
 
   return (
     <div ref={ref} className="w-full">
-      <svg width={width} height={H} role="img" aria-label="Weekly average similarity over time">
+      <svg width={width} height={H} role="img" aria-label="Share of each week's emails matching this vector over time">
         {[yMin, yMax].map((v) => (
           <text key={v} x={0} y={y(v) + 4} fontSize="10" fill="#666">
-            {v.toFixed(2)}
+            {`${(v * 100).toFixed(0)}%`}
           </text>
         ))}
         <line x1={40} x2={width - 8} y1={H - 22} y2={H - 22} stroke="#ddd" />
@@ -113,7 +113,7 @@ function Chart({ drawn, events, dot }: { drawn: boolean; events: number; dot: bo
         />
       </svg>
       <p className="text-[10px] text-[#666]">
-        Weekly average similarity, 5-week smoothed · ■ week of this email
+        Share of week's emails matching (top 5% most similar), 5-week smoothed · ■ week of this email
       </p>
     </div>
   );

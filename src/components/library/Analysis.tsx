@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import PopButton from "@/components/PopButton";
 import { Scrollable } from "@/components/ScrollIndicator";
-import { analyze, itemEchoes, itemTrend, senderCompanions, type Item } from "@/lib/api";
+import { analyze, itemEchoes, itemFreq, senderCompanions, type Item } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import Popup from "./Popup";
 import TrendChart, { weeklyStats } from "./TrendChart";
@@ -80,7 +80,7 @@ type Props = { item: Item; onOpen: (id: number) => void; onClose: () => void };
 
 /** Full analysis of this email's own vector. Mount with key={item.id}. */
 export default function Analysis({ item, onOpen, onClose }: Props) {
-  const weeks = useLoad("weeks", () => itemTrend(item.id));
+  const weeks = useLoad("weeks", () => itemFreq(item.id));
   const echoes = useLoad("echoes", () => itemEchoes(item.id));
   const people = useLoad("people", () => senderCompanions(item.id));
 
@@ -90,7 +90,7 @@ export default function Analysis({ item, onOpen, onClose }: Props) {
           subject: item.subject,
           sender: item.sender,
           date: item.sent_at,
-          measure: "weekly average similarity of all emails to this email",
+          measure: "for each week, the share of that week's emails whose similarity to this email is in the top 5% of all emails (values are fractions, 0.05 = 5%)",
           ...weeklyStats(weeks.data),
           top_senders: people.data.slice(0, 3).map((p) => ({ sender: p.sender, emails: p.n })),
         })
@@ -116,7 +116,7 @@ export default function Analysis({ item, onOpen, onClose }: Props) {
       }
     >
       <Scrollable className="flex-auto" innerClassName="flex flex-col gap-6 overscroll-contain p-4 [&>*]:shrink-0">
-        <Section title="Over time" load={weeks} height="h-64">
+        <Section title="How often this vector appears over time" load={weeks} height="h-64">
           {(rows) => (rows.length ? <TrendChart rows={rows} sentAt={item.sent_at} /> : empty)}
         </Section>
 

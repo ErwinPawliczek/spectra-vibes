@@ -194,6 +194,16 @@ export type Companion = { sender: string; n: number; avg_similarity: number; top
 
 const timeout = () => AbortSignal.timeout(20000);
 
+export type FreqWeek = { week: string; share: number; n: number; n_match: number; threshold: number };
+
+/** Weekly share of emails in the top 5% by similarity to this email, mapped onto the TrendWeek shape. */
+export async function itemFreq(id: number): Promise<TrendWeek[]> {
+  const rows = unwrap<FreqWeek[]>(
+    await supabase().rpc("item_freq", { item_id: id, top_pct: 0.05 }).abortSignal(timeout()),
+  );
+  return rows.map((r) => ({ week: r.week, avg_score: r.share, n: r.n, n_above: r.n_match }));
+}
+
 export async function itemTrend(id: number) {
   return unwrap<TrendWeek[]>(
     await supabase().rpc("item_trend", { item_id: id }).abortSignal(timeout()),
