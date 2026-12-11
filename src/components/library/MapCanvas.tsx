@@ -141,7 +141,7 @@ export default function MapCanvas({
         const fs = small ? 6.5 : 10;
         o.font = `${fs}px var(--font-jetbrains), ui-monospace, monospace`;
         o.textBaseline = "middle";
-        const labelColor = dim ? "rgba(255,255,255,0.55)" : "#fff";
+        const labelColor = "#fff";
         if (clusters.length && points.length) {
           const mid = (minX + maxX) / 2;
           const sides: Record<"l" | "r", MapCluster[]> = { l: [], r: [] };
@@ -170,17 +170,29 @@ export default function MapCanvas({
             for (const p of points) outer = side === "l" ? Math.min(outer, sx(p.x)) : Math.max(outer, sx(p.x));
             outer += side === "l" ? -islandR : islandR;
             const avail = (side === "l" ? outer : width - outer) - PAD - GAP - 2;
-            const fit = (t: string) => {
-              if (o.measureText(t).width <= avail) return t;
-              let u = t;
-              while (u.length > 2 && o.measureText(u + "…").width > avail) u = u.slice(0, -1);
-              return u.trimEnd() + "…";
+            const ls = small ? 0 : 1;
+            const tw = (t: string) => o.measureText(t).width + ls * t.length;
+            // Never ellipsize: wrap to two lines at a word boundary when one line does not fit.
+            const linesOf = (label: string) => {
+              const t = label.toUpperCase();
+              if (tw(t) <= avail) return [t];
+              const words = t.split(" ");
+              if (words.length < 2) return [t];
+              let best: string[] = [t];
+              let bestW = Infinity;
+              for (let i = 1; i < words.length; i++) {
+                const pair = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+                const wmax = Math.max(tw(pair[0]), tw(pair[1]));
+                if (wmax < bestW) { bestW = wmax; best = pair; }
+              }
+              return best;
             };
-            const texts = list.map((c) => fit(c.label.toUpperCase()));
-            const colW = Math.max(...texts.map((t) => o.measureText(t).width + (small ? 0 : t.length)));
+            const texts = list.map((c) => linesOf(c.label));
+            const colW = Math.max(...texts.map((ls2) => Math.max(...ls2.map(tw))));
             const endX = side === "l" ? PAD + colW + GAP : width - PAD - colW - GAP;
             // Rows at cluster y, pushed apart to at least one line height.
-            const step = Math.max(lh, small ? lh + 2 : lh + 6);
+            const wrapped = texts.some((t) => t.length > 1);
+            const step = Math.max(lh, small ? lh + 2 : lh + 6) + (wrapped ? lh : 0);
             const ys = list.map((c) => sy(c.cy));
             for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + step);
             const over = ys[ys.length - 1] - (height - 10);
@@ -222,7 +234,8 @@ export default function MapCanvas({
               const tx = side === "l" ? endX - GAP : endX + GAP;
               o.fillStyle = labelColor;
               if (!small) (o as unknown as { letterSpacing?: string }).letterSpacing = "1px";
-              o.fillText(texts[i], tx, ly);
+              const lines = texts[i];
+              lines.forEach((t, j) => o.fillText(t, tx, ly + (j - (lines.length - 1) / 2) * lh));
               (o as unknown as { letterSpacing?: string }).letterSpacing = "0px";
             });
           }
