@@ -83,8 +83,9 @@ export default function MapCanvas({
 
       // One scale for both axes keeps distances honest.
       const small0 = width < 640;
-      const gutterL = small0 ? 76 : 170;
-      const gutterR = small0 ? 76 : 170;
+      const islandR = small0 ? 16 : ISLAND_R;
+      const gutterL = small0 ? 104 : 170;
+      const gutterR = small0 ? 104 : 170;
       const k = Math.min(
         (width - gutterL - gutterR - 2 * ISLAND_R * 0.5) / (maxX - minX || 1),
         (height - 2 * PADDING) / (maxY - minY || 1),
@@ -122,7 +123,7 @@ export default function MapCanvas({
         o.fillStyle = ISLAND;
         for (const p of points) {
           o.beginPath();
-          o.arc(sx(p.x), sy(p.y), ISLAND_R, 0, Math.PI * 2);
+          o.arc(sx(p.x), sy(p.y), islandR, 0, Math.PI * 2);
           o.fill();
         }
 
@@ -134,76 +135,94 @@ export default function MapCanvas({
           o.fill();
         }
 
-        // Callout labels: a column on the left and on the right, each sorted by
-        // cluster y and spaced evenly, with a short vertical jog then a
-        // horizontal run out past the island edge.
+        // Callout labels in the side gutters. The horizontal run starts at the
+        // island boundary; a faint connector links the cluster center to it.
         const small = width < 640;
-        const fs = small ? 7 : 10;
+        const fs = small ? 6.5 : 10;
         o.font = `${fs}px var(--font-jetbrains), ui-monospace, monospace`;
         o.textBaseline = "middle";
-        const charW = fs * 0.62 + (small ? 0 : 1);
+        const labelColor = dim ? "rgba(255,255,255,0.55)" : "#fff";
         if (clusters.length && points.length) {
           const mid = (minX + maxX) / 2;
           const sides: Record<"l" | "r", MapCluster[]> = { l: [], r: [] };
           for (const c of clusters) sides[c.cx < mid ? "l" : "r"].push(c);
           const PAD = small ? 3 : 12;
-          const GAP = small ? 4 : 8;
-          // Island extent.
-          let iL = Infinity, iR = -Infinity, iT = Infinity, iB = -Infinity;
-          for (const p of points) {
-            iL = Math.min(iL, sx(p.x)); iR = Math.max(iR, sx(p.x));
-            iT = Math.min(iT, sy(p.y)); iB = Math.max(iB, sy(p.y));
-          }
-          iL -= ISLAND_R; iR += ISLAND_R; iT -= ISLAND_R; iB += ISLAND_R;
+          const GAP = small ? 3 : 8;
+          const pts = points.map((p) => [sx(p.x), sy(p.y)] as [number, number]);
+          // Island edge on a side at height y: outermost disc extent along that row.
+          const edgeAt = (side: "l" | "r", y: number) => {
+            let e = side === "l" ? Infinity : -Infinity;
+            for (const [px, py] of pts) {
+              const dy = y - py;
+              if (Math.abs(dy) >= islandR) continue;
+              const dx = Math.sqrt(islandR * islandR - dy * dy);
+              e = side === "l" ? Math.min(e, px - dx) : Math.max(e, px + dx);
+            }
+            return e;
+          };
+          const lh = fs + 3;
           for (const side of ["l", "r"] as const) {
             const list = sides[side].sort((p, q) => sy(p.cy) - sy(q.cy));
             if (!list.length) continue;
-            const avail = (side === "l" ? iL : width - iR) - PAD - GAP - 6;
-            const wrap = small && Math.max(...list.map((c) => o.measureText(c.label.toUpperCase()).width)) > avail;
-            const linesOf = (c: MapCluster) => {
-              const t = c.label.toUpperCase();
-              if (!wrap) return [t];
-              const words = t.split(" ");
-              const out: string[] = [];
-              for (const wd of words) {
-                const last = out[out.length - 1];
-                if (last !== undefined && (last + " " + wd).length <= 11) out[out.length - 1] = last + " " + wd;
-                else out.push(wd);
-              }
-              return out;
+            // Gutter width available for text.
+            let outer = side === "l" ? Infinity : -Infinity;
+            for (const [, ] of pts) break;
+            for (const p of points) outer = side === "l" ? Math.min(outer, sx(p.x)) : Math.max(outer, sx(p.x));
+            outer += side === "l" ? -islandR : islandR;
+            const avail = (side === "l" ? outer : width - outer) - PAD - GAP - 2;
+            const fit = (t: string) => {
+              if (o.measureText(t).width <= avail) return t;
+              let u = t;
+              while (u.length > 2 && o.measureText(u + "…").width > avail) u = u.slice(0, -1);
+              return u.trimEnd() + "…";
             };
-            const colW = Math.max(...list.map((c) => Math.max(...linesOf(c).map((t) => o.measureText(t).width + (small ? 0 : t.length)))));
-            // Labels hug the viewport edge; the line ends just before the text.
+            const texts = list.map((c) => fit(c.label.toUpperCase()));
+            const colW = Math.max(...texts.map((t) => o.measureText(t).width + (small ? 0 : t.length)));
             const endX = side === "l" ? PAD + colW + GAP : width - PAD - colW - GAP;
-            // Label rows: evenly spaced, centered on the clusters' mean y.
-            const lh = fs + 2;
-            const blockH = list.map((c) => linesOf(c).length * lh);
-            const step = Math.max(...blockH) + (small ? 5 : 10);
-            // Rows sit at their cluster's y, pushed apart only where they collide.
+            // Rows at cluster y, pushed apart to at least one line height.
+            const step = Math.max(lh, small ? lh + 2 : lh + 6);
             const ys = list.map((c) => sy(c.cy));
             for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + step);
-            const over = ys[ys.length - 1] - (height - 12);
+            const over = ys[ys.length - 1] - (height - 10);
             if (over > 0) for (let i = 0; i < ys.length; i++) ys[i] -= over;
             for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - step);
-            if (ys[0] < 12) { const d = 12 - ys[0]; for (let i = 0; i < ys.length; i++) ys[i] += d; }
-            o.strokeStyle = "rgba(255,255,255,0.6)";
+            if (ys[0] < 10) { const d = 10 - ys[0]; for (let i = 0; i < ys.length; i++) ys[i] += d; }
             o.lineWidth = 1;
             list.forEach((c, i) => {
               const ly = Math.round(ys[i]) + 0.5;
               const cx = sx(c.cx);
               const cy = sy(c.cy);
+              let bx = edgeAt(side, cy);
+              if (!Number.isFinite(bx)) bx = cx;
+              // Outside lane: beyond the island edge across the jog's y range.
+              let lane = bx;
+              const y0 = Math.min(cy, ly), y1 = Math.max(cy, ly);
+              for (let y = y0; y <= y1; y += 3) {
+                const e = edgeAt(side, y);
+                if (Number.isFinite(e)) lane = side === "l" ? Math.min(lane, e) : Math.max(lane, e);
+              }
+              lane += side === "l" ? -4 : 4;
+              o.strokeStyle = "rgba(255,255,255,0.35)";
               o.beginPath();
               o.moveTo(cx, cy);
-              if (Math.abs(ly - cy) > 0.6) o.lineTo(cx, ly);
+              o.lineTo(bx, cy);
+              o.stroke();
+              o.strokeStyle = "rgba(255,255,255,0.7)";
+              o.beginPath();
+              o.moveTo(bx, cy);
+              if (Math.abs(ly - cy) > 0.6) {
+                o.lineTo(lane, cy);
+                o.lineTo(lane, ly);
+              }
               o.lineTo(endX, ly);
               o.stroke();
               o.fillStyle = "#fff";
               o.fillRect(cx - 1.5, cy - 1.5, 3, 3);
               o.textAlign = side === "l" ? "right" : "left";
               const tx = side === "l" ? endX - GAP : endX + GAP;
-              const lines = linesOf(c);
+              o.fillStyle = labelColor;
               if (!small) (o as unknown as { letterSpacing?: string }).letterSpacing = "1px";
-              lines.forEach((t, j) => o.fillText(t, tx, ly + (j - (lines.length - 1) / 2) * lh));
+              o.fillText(texts[i], tx, ly);
               (o as unknown as { letterSpacing?: string }).letterSpacing = "0px";
             });
           }
